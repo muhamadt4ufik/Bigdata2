@@ -162,6 +162,51 @@ def inject_futuristic_theme() -> None:
         .kpi-lbl {{ font-family: 'Orbitron', sans-serif; font-size: 0.66rem; color: #93b4d8; letter-spacing: 0.06em; }}
         .kpi-val {{ font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 4px; }}
         .kpi-sub {{ font-size: 0.82rem; color: #ffd700; font-weight: 600; margin-top: 2px; }}
+        /* ===== FIX KONTRAS: paksa tampilan gelap di light/system mode ===== */
+        :root, .stApp, [data-testid="stAppViewContainer"] {{ color-scheme: dark; }}
+        [data-testid="stAppViewContainer"] p,
+        [data-testid="stAppViewContainer"] li,
+        [data-testid="stAppViewContainer"] label,
+        [data-testid="stAppViewContainer"] h1, h2, h3, h4,
+        [data-testid="stMarkdownContainer"] {{ color: #eaf4ff; }}
+        [data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label {{ color: #cfe2f7 !important; }}
+        /* Tab */
+        .stTabs [data-baseweb="tab-list"] {{ border-bottom: 1px solid rgba(56,189,248,0.25); }}
+        .stTabs [data-baseweb="tab"] p {{ color: #b8cfe8 !important; font-weight: 600; }}
+        .stTabs [aria-selected="true"] p {{ color: #ffd700 !important; }}
+        .stTabs [data-baseweb="tab-highlight"] {{ background-color: #ffd700 !important; }}
+        /* Selectbox (kotak putih "Horizon Proyeksi") + dropdown-nya */
+        [data-baseweb="select"] > div {{
+            background: rgba(10, 28, 66, 0.92) !important;
+            border: 1px solid rgba(56,189,248,0.35) !important;
+            color: #eaf4ff !important;
+        }}
+        [data-baseweb="select"] * {{ color: #eaf4ff !important; }}
+        [data-baseweb="select"] svg {{ fill: #eaf4ff !important; }}
+        [data-baseweb="popover"] ul, [data-baseweb="popover"] li,
+        [data-baseweb="menu"] {{ background: #0a1c42 !important; color: #eaf4ff !important; }}
+        [data-baseweb="popover"] li:hover {{ background: rgba(56,189,248,0.2) !important; }}
+        /* Expander & uploader */
+        [data-testid="stExpander"] {{
+            background: rgba(10, 28, 66, 0.6); border: 1px solid rgba(56,189,248,0.3); border-radius: 10px;
+        }}
+        [data-testid="stExpander"] summary, [data-testid="stExpander"] summary p {{ color: #eaf4ff !important; }}
+        [data-testid="stFileUploaderDropzone"] {{ background: rgba(10, 28, 66, 0.8) !important; }}
+        [data-testid="stFileUploaderDropzone"] * {{ color: #cfe2f7 !important; }}
+        /* Slider */
+        [data-testid="stSlider"] [data-testid="stTickBarMin"],
+        [data-testid="stSlider"] [data-testid="stTickBarMax"],
+        [data-testid="stSlider"] [data-testid="stThumbValue"] {{ color: #cfe2f7 !important; }}
+        /* Tombol */
+        .stButton > button, .stDownloadButton > button {{
+            background: rgba(10, 28, 66, 0.92) !important; color: #eaf4ff !important;
+            border: 1px solid rgba(255,215,0,0.5) !important;
+        }}
+        .stButton > button:hover, .stDownloadButton > button:hover {{
+            border-color: #ffd700 !important; color: #ffd700 !important;
+        }}
+        /* Tabel */
+        [data-testid="stDataFrame"] {{ color-scheme: dark; }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -198,13 +243,14 @@ def load_models_from_disk():
 
 def plotly_layout(fig: go.Figure, title: str = "", y_title: str = "") -> go.Figure:
     fig.update_layout(
+        template="plotly_dark",
         title=dict(text=title, font=dict(color="#eaf4ff", size=15), y=0.96, yanchor="top"),
         paper_bgcolor="rgba(7, 20, 46, 0.72)",
         plot_bgcolor="rgba(3, 9, 22, 0.60)",
-        font=dict(color="#93b4d8", family="Rajdhani, sans-serif"),
-        yaxis=dict(title=y_title, gridcolor="rgba(56,189,248,0.14)"),
-        xaxis=dict(gridcolor="rgba(56,189,248,0.10)"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0),
+        font=dict(color="#cfe2f7", family="Rajdhani, sans-serif"),
+        yaxis=dict(title=y_title, gridcolor="rgba(56,189,248,0.14)", tickfont=dict(color="#cfe2f7"), title_font=dict(color="#cfe2f7")),
+        xaxis=dict(gridcolor="rgba(56,189,248,0.10)", tickfont=dict(color="#cfe2f7")),
+        legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0, font=dict(color="#eaf4ff", size=13)),
         margin=dict(l=48, r=20, t=82, b=40),
         height=395,
     )
@@ -316,7 +362,7 @@ def main() -> None:
             fill="toself", fillcolor="rgba(45, 212, 191, 0.18)", line=dict(color="rgba(0,0,0,0)"),
             name="95% CI",
         ))
-        st.plotly_chart(plotly_layout(fig_main, "Deret Waktu Historis & Proyeksi LSTM", "mm/hari"), use_container_width=True)
+        st.plotly_chart(plotly_layout(fig_main, "Deret Waktu Historis & Proyeksi LSTM", "mm/hari"), use_container_width=True, theme=None)
 
         c_left, c_right = st.columns([1.3, 1])
         with c_left:
@@ -327,19 +373,19 @@ def main() -> None:
             fig_test = go.Figure()
             fig_test.add_trace(go.Scatter(x=td_df["month"], y=td_df["actual"], name="Aktual Test", line=dict(color="#00e5ff", width=2)))
             fig_test.add_trace(go.Scatter(x=td_df["month"], y=td_df["predicted"], name="Prediksi LSTM", line=dict(color="#ffd700", width=2)))
-            st.plotly_chart(plotly_layout(fig_test, "Fokus Test Set (Out-of-Sample)", "mm/hari"), use_container_width=True)
+            st.plotly_chart(plotly_layout(fig_test, "Fokus Test Set (Out-of-Sample)", "mm/hari"), use_container_width=True, theme=None)
 
     with tab2:
         c1, c2 = st.columns(2)
         with c1:
             seas_df = pd.DataFrame(eda["seasonality"])
             fig_s = go.Figure(go.Bar(x=seas_df["label"], y=seas_df["mean"], marker_color="#00e5ff", name="Rata-rata"))
-            st.plotly_chart(plotly_layout(fig_s, "Profil Musiman Bulanan (Jan–Des)", "mm/hari"), use_container_width=True)
+            st.plotly_chart(plotly_layout(fig_s, "Profil Musiman Bulanan (Jan–Des)", "mm/hari"), use_container_width=True, theme=None)
         with c2:
             corr_df = pd.DataFrame(eda["correlations"])
             colors = ["#2dd4bf" if v >= 0 else "#fb7185" for v in corr_df["corr"]]
             fig_c = go.Figure(go.Bar(x=corr_df["corr"], y=corr_df["label"], orientation="h", marker_color=colors))
-            st.plotly_chart(plotly_layout(fig_c, "Korelasi Variabel Cuaca vs Curah Hujan", "Pearson r"), use_container_width=True)
+            st.plotly_chart(plotly_layout(fig_c, "Korelasi Variabel Cuaca vs Curah Hujan", "Pearson r"), use_container_width=True, theme=None)
 
     with tab3:
         comp_rows = [
@@ -363,14 +409,14 @@ def main() -> None:
             fig_l = go.Figure()
             fig_l.add_trace(go.Scatter(x=hist["epochs"], y=hist["train_loss"], name="Train Loss", line=dict(color="#00e5ff")))
             fig_l.add_trace(go.Scatter(x=hist["epochs"], y=hist["val_loss"], name="Val Loss", line=dict(color="#ffd700")))
-            st.plotly_chart(plotly_layout(fig_l, f"Kurva Pelatihan (Best Epoch: {hist['best_epoch']})", "MSE"), use_container_width=True)
+            st.plotly_chart(plotly_layout(fig_l, f"Kurva Pelatihan (Best Epoch: {hist['best_epoch']})", "MSE"), use_container_width=True, theme=None)
         with c2:
             ov = data.get("overfitting", {})
             rmse_fig = go.Figure()
             for m in comp:
                 if m.get("train"):
                     rmse_fig.add_trace(go.Bar(name=m["name"], x=["Train", "Validation", "Test"], y=[m["train"]["rmse"], m["val"]["rmse"], m["test"]["rmse"]]))
-            st.plotly_chart(plotly_layout(rmse_fig, f"Overfitting Check — Status: {ov.get('status', '-')}", "RMSE"), use_container_width=True)
+            st.plotly_chart(plotly_layout(rmse_fig, f"Overfitting Check — Status: {ov.get('status', '-')}", "RMSE"), use_container_width=True, theme=None)
 
         prep = data.get("preprocessing", {})
         if prep:
@@ -406,4 +452,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -33,20 +33,23 @@ UPLOADS_DIR = Path("uploads")
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def _load_bg_base64() -> str:
-    bg_path = Path("static/bg_toba_nature.jpg")
-    if bg_path.exists():
-        return base64.b64encode(bg_path.read_bytes()).decode("ascii")
+BG_URL = ""  # opsional: isi URL GitHub Pages, mis. "https://username.github.io/repo/nature.jpg"
+
+
+def _load_bg_layer() -> str:
+    """Latar gambar: pakai BG_URL kalau diisi, jika tidak cari file di folder static/."""
+    if BG_URL:
+        return f"url('{BG_URL}') center center / cover fixed no-repeat,"
+    for name in ("nature.jpg", "nature.jpeg", "bg_toba_nature.jpg"):
+        path = Path("static") / name
+        if path.exists():
+            b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+            return f"url('data:image/jpeg;base64,{b64}') center center / cover fixed no-repeat,"
     return ""
 
 
 def inject_futuristic_theme() -> None:
-    bg_b64 = _load_bg_base64()
-    bg_layer = (
-        f"url('data:image/jpeg;base64,{bg_b64}') center center / cover fixed no-repeat,"
-        if bg_b64
-        else ""
-    )
+    bg_layer = _load_bg_layer()
     st.markdown(
         f"""
         <style>
@@ -58,7 +61,7 @@ def inject_futuristic_theme() -> None:
         }}
         [data-testid="stAppViewContainer"] {{
             background:
-                linear-gradient(180deg, rgba(3, 10, 24, 0.54) 0%, rgba(5, 16, 38, 0.64) 55%, rgba(3, 9, 22, 0.78) 100%),
+                linear-gradient(180deg, rgba(3, 10, 24, 0.46) 0%, rgba(5, 16, 38, 0.58) 55%, rgba(3, 9, 22, 0.74) 100%),
                 {bg_layer}
                 #030916 !important;
             color: #eaf4ff;

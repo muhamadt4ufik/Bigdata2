@@ -198,15 +198,15 @@ def load_models_from_disk():
 
 def plotly_layout(fig: go.Figure, title: str = "", y_title: str = "") -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(color="#eaf4ff", size=15)),
+        title=dict(text=title, font=dict(color="#eaf4ff", size=15), y=0.96, yanchor="top"),
         paper_bgcolor="rgba(7, 20, 46, 0.72)",
         plot_bgcolor="rgba(3, 9, 22, 0.60)",
         font=dict(color="#93b4d8", family="Rajdhani, sans-serif"),
         yaxis=dict(title=y_title, gridcolor="rgba(56,189,248,0.14)"),
         xaxis=dict(gridcolor="rgba(56,189,248,0.10)"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
-        margin=dict(l=48, r=20, t=48, b=36),
-        height=370,
+        legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0),
+        margin=dict(l=48, r=20, t=82, b=40),
+        height=395,
     )
     return fig
 

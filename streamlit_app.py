@@ -52,17 +52,24 @@ def inject_futuristic_theme() -> None:
         <style>
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
 
-        .stApp {{
+        header[data-testid="stHeader"] {{
+            background: rgba(3, 9, 22, 0.35) !important;
+            backdrop-filter: blur(6px);
+        }}
+        [data-testid="stAppViewContainer"] {{
             background:
-                linear-gradient(180deg, rgba(3, 10, 24, 0.62) 0%, rgba(5, 16, 38, 0.72) 55%, rgba(3, 9, 22, 0.84) 100%),
+                linear-gradient(180deg, rgba(3, 10, 24, 0.54) 0%, rgba(5, 16, 38, 0.64) 55%, rgba(3, 9, 22, 0.78) 100%),
                 {bg_layer}
-                #030916;
+                #030916 !important;
             color: #eaf4ff;
             font-family: 'Rajdhani', 'Segoe UI', sans-serif;
         }}
+        [data-testid="stMain"] {{
+            background: transparent !important;
+        }}
         .block-container {{
             max-width: 1380px;
-            padding-top: 1.2rem;
+            padding-top: 3.6rem !important;
             padding-bottom: 2.5rem;
         }}
         @keyframes pulseBeacon {{
@@ -72,6 +79,14 @@ def inject_futuristic_theme() -> None:
         @keyframes tickerScroll {{
             0% {{ transform: translateX(0); }}
             100% {{ transform: translateX(-50%); }}
+        }}
+        @keyframes holoSweep {{
+            0% {{ transform: translateX(-120%) skewX(-18deg); }}
+            100% {{ transform: translateX(240%) skewX(-18deg); }}
+        }}
+        @keyframes cardReveal {{
+            from {{ opacity: 0; transform: translateY(10px); }}
+            to {{ opacity: 1; transform: translateY(0); }}
         }}
         .cyber-ticker {{
             display: flex; align-items: center; gap: 12px; padding: 8px 14px;
@@ -98,11 +113,18 @@ def inject_futuristic_theme() -> None:
         .cyber-ticker:hover .ticker-track {{ animation-play-state: paused; }}
 
         .hud-header {{
+            position: relative; overflow: hidden;
             padding: 18px 22px; border-radius: 14px;
-            background: linear-gradient(145deg, rgba(12, 34, 74, 0.80), rgba(5, 14, 34, 0.86));
+            background: linear-gradient(145deg, rgba(12, 34, 74, 0.78), rgba(5, 14, 34, 0.84));
             border: 1px solid rgba(56, 189, 248, 0.3); border-top: 2px solid #ffd700;
             backdrop-filter: blur(10px); margin-bottom: 12px;
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            animation: cardReveal 0.45s ease both;
+        }}
+        .hud-header::before {{
+            content: ""; position: absolute; top: 0; left: 0; width: 35%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.09), rgba(0, 229, 255, 0.11), transparent);
+            animation: holoSweep 6.5s ease-in-out infinite; pointer-events: none;
         }}
         .hud-title {{
             font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800;
@@ -126,9 +148,16 @@ def inject_futuristic_theme() -> None:
         }}
         .kpi-card {{
             padding: 14px 16px; border-radius: 12px;
-            background: linear-gradient(145deg, rgba(12, 34, 74, 0.80), rgba(5, 14, 34, 0.86));
+            background: linear-gradient(145deg, rgba(12, 34, 74, 0.76), rgba(5, 14, 34, 0.84));
             border: 1px solid rgba(56, 189, 248, 0.28); border-top: 3px solid #ffd700;
             backdrop-filter: blur(10px);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            animation: cardReveal 0.65s ease both;
+        }}
+        .kpi-card:hover {{
+            transform: translateY(-4px);
+            border-color: rgba(255, 215, 0, 0.75);
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.28), 0 0 14px rgba(0, 229, 255, 0.18);
         }}
         .kpi-lbl {{ font-family: 'Orbitron', sans-serif; font-size: 0.66rem; color: #93b4d8; letter-spacing: 0.06em; }}
         .kpi-val {{ font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 4px; }}

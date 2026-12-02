@@ -207,6 +207,69 @@ def inject_futuristic_theme() -> None:
         }}
         /* Tabel */
         [data-testid="stDataFrame"] {{ color-scheme: dark; }}
+
+        /* ===== ANIMASI & INTERAKSI ===== */
+        @keyframes tabFade {{ from {{ opacity: 0; transform: translateY(12px); }} to {{ opacity: 1; transform: translateY(0); }} }}
+        @keyframes titleShift {{ 0% {{ background-position: 0% 50%; }} 100% {{ background-position: 100% 50%; }} }}
+        @keyframes simGlow {{
+            0%, 100% {{ box-shadow: 0 0 6px rgba(255,215,0,0.15); }}
+            50% {{ box-shadow: 0 0 24px rgba(255,215,0,0.45), 0 0 12px rgba(0,229,255,0.25); }}
+        }}
+        @keyframes lineGlow {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
+
+        /* judul bergerak */
+        .hud-title {{ background-size: 200% auto; animation: titleShift 5s ease-in-out infinite alternate; }}
+
+        /* kartu KPI muncul bergantian */
+        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) .kpi-card,
+        [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(1) .kpi-card {{ animation-delay: 0.05s; }}
+        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) .kpi-card,
+        [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(2) .kpi-card {{ animation-delay: 0.18s; }}
+        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) .kpi-card,
+        [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3) .kpi-card {{ animation-delay: 0.31s; }}
+        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(4) .kpi-card,
+        [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(4) .kpi-card {{ animation-delay: 0.44s; }}
+        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(5) .kpi-card,
+        [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(5) .kpi-card {{ animation-delay: 0.57s; }}
+        .kpi-card .kpi-val {{ transition: text-shadow 0.25s ease, letter-spacing 0.25s ease; }}
+        .kpi-card:hover .kpi-val {{ text-shadow: 0 0 14px rgba(0,229,255,0.65); letter-spacing: 0.02em; }}
+
+        /* isi tab fade-in saat berpindah */
+        [data-baseweb="tab-panel"] {{ animation: tabFade 0.5s ease both; }}
+        .stTabs [data-baseweb="tab"] {{ transition: transform 0.2s ease, background 0.2s ease; border-radius: 8px 8px 0 0; }}
+        .stTabs [data-baseweb="tab"]:hover {{ background: rgba(56,189,248,0.12) !important; transform: translateY(-2px); }}
+        .stTabs [data-baseweb="tab-highlight"] {{ box-shadow: 0 0 10px #ffd700; animation: lineGlow 2s ease-in-out infinite; }}
+
+        /* chart & tabel: glow saat di-hover */
+        [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {{
+            border-radius: 12px; border: 1px solid rgba(56,189,248,0.18);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            animation: cardReveal 0.6s ease both;
+        }}
+        [data-testid="stPlotlyChart"]:hover, [data-testid="stDataFrame"]:hover {{
+            border-color: rgba(255,215,0,0.55);
+            box-shadow: 0 0 22px rgba(0,229,255,0.2), 0 0 10px rgba(255,215,0,0.18);
+        }}
+
+        /* tombol, selectbox, slider */
+        .stButton > button, .stDownloadButton > button {{ transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }}
+        .stButton > button:hover, .stDownloadButton > button:hover {{ transform: translateY(-2px); box-shadow: 0 0 16px rgba(255,215,0,0.35); }}
+        .stButton > button:active, .stDownloadButton > button:active {{ transform: scale(0.96); }}
+        [data-baseweb="select"] > div {{ transition: box-shadow 0.2s ease, border-color 0.2s ease; }}
+        [data-baseweb="select"] > div:hover, [data-baseweb="select"] > div:focus-within {{
+            border-color: #ffd700 !important; box-shadow: 0 0 14px rgba(255,215,0,0.35);
+        }}
+        [data-testid="stSlider"] [role="slider"] {{ transition: box-shadow 0.2s ease, transform 0.2s ease; }}
+        [data-testid="stSlider"] [role="slider"]:hover {{ transform: scale(1.25); box-shadow: 0 0 14px #ffd700; }}
+        [data-testid="stExpander"] {{ transition: box-shadow 0.25s ease, border-color 0.25s ease; }}
+        [data-testid="stExpander"]:hover {{ border-color: rgba(255,215,0,0.5); box-shadow: 0 0 16px rgba(255,215,0,0.18); }}
+
+        /* kartu simulasi "hidup" */
+        .sim-live {{ animation: cardReveal 0.5s ease both, simGlow 2.4s ease-in-out infinite; }}
+
+        @media (prefers-reduced-motion: reduce) {{
+            * {{ animation: none !important; transition: none !important; }}
+        }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -244,6 +307,8 @@ def load_models_from_disk():
 def plotly_layout(fig: go.Figure, title: str = "", y_title: str = "") -> go.Figure:
     fig.update_layout(
         template="plotly_dark",
+        hoverlabel=dict(bgcolor="#0a1c42", bordercolor="#ffd700", font=dict(color="#eaf4ff", size=13)),
+        transition=dict(duration=500, easing="cubic-in-out"),
         title=dict(text=title, font=dict(color="#eaf4ff", size=15), y=0.96, yanchor="top"),
         paper_bgcolor="rgba(7, 20, 46, 0.72)",
         plot_bgcolor="rgba(3, 9, 22, 0.60)",
@@ -344,6 +409,10 @@ def main() -> None:
 
     with tab1:
         horizon = st.selectbox("Horizon Proyeksi (bulan ke depan)", [6, 12, 18, 24], index=1)
+        if hasattr(st, "toast"):
+            if st.session_state.get("_last_horizon") not in (None, horizon):
+                st.toast(f"Proyeksi diperbarui: {horizon} bulan ke depan", icon="📈")
+            st.session_state["_last_horizon"] = horizon
         seas_model, mv_model, scalers, lookback, res_std, prepared = load_models_from_disk()
         forecast_rows = forecast_future_seasonal_lstm(
             seas_model, prepared.continuous_df, scalers["scaler_seas_x"], scalers["scaler_y"], lookback, horizon, res_std
@@ -362,6 +431,7 @@ def main() -> None:
             fill="toself", fillcolor="rgba(45, 212, 191, 0.18)", line=dict(color="rgba(0,0,0,0)"),
             name="95% CI",
         ))
+        fig_main.update_layout(hovermode="x unified")
         st.plotly_chart(plotly_layout(fig_main, "Deret Waktu Historis & Proyeksi LSTM", "mm/hari"), use_container_width=True, theme=None)
 
         c_left, c_right = st.columns([1.3, 1])
@@ -373,6 +443,7 @@ def main() -> None:
             fig_test = go.Figure()
             fig_test.add_trace(go.Scatter(x=td_df["month"], y=td_df["actual"], name="Aktual Test", line=dict(color="#00e5ff", width=2)))
             fig_test.add_trace(go.Scatter(x=td_df["month"], y=td_df["predicted"], name="Prediksi LSTM", line=dict(color="#ffd700", width=2)))
+            fig_test.update_layout(hovermode="x unified")
             st.plotly_chart(plotly_layout(fig_test, "Fokus Test Set (Out-of-Sample)", "mm/hari"), use_container_width=True, theme=None)
 
     with tab2:
@@ -409,6 +480,7 @@ def main() -> None:
             fig_l = go.Figure()
             fig_l.add_trace(go.Scatter(x=hist["epochs"], y=hist["train_loss"], name="Train Loss", line=dict(color="#00e5ff")))
             fig_l.add_trace(go.Scatter(x=hist["epochs"], y=hist["val_loss"], name="Val Loss", line=dict(color="#ffd700")))
+            fig_l.update_layout(hovermode="x unified")
             st.plotly_chart(plotly_layout(fig_l, f"Kurva Pelatihan (Best Epoch: {hist['best_epoch']})", "MSE"), use_container_width=True, theme=None)
         with c2:
             ov = data.get("overfitting", {})
@@ -440,10 +512,10 @@ def main() -> None:
             )
             st.markdown(
                 f"""
-                <div class="kpi-card">
+                <div class="kpi-card sim-live">
                   <div class="kpi-lbl">Simulasi Live Multivariate LSTM ({sim_res['target_month']})</div>
                   <div class="kpi-val" style="color:#ffd700;font-size:1.8rem;">{sim_res['simulated_pred_mm']:.2f} mm/hari</div>
-                  <div class="kpi-sub">Kategori: {sim_res['category']} · Baseline: {sim_res['baseline_pred_mm']:.2f} · Delta: {sim_res['delta_mm']:+.2f}</div>
+                  <div class="kpi-sub">Kategori: {sim_res['category']} · Baseline: {sim_res['baseline_pred_mm']:.2f} · Delta: <b style="color:{'#4ade80' if sim_res['delta_mm'] >= 0 else '#fb7185'};">{'▲' if sim_res['delta_mm'] >= 0 else '▼'} {sim_res['delta_mm']:+.2f}</b></div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -452,3 +524,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

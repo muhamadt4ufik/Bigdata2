@@ -162,6 +162,50 @@ def inject_futuristic_theme() -> None:
         .kpi-lbl {{ font-family: 'Orbitron', sans-serif; font-size: 0.66rem; color: #93b4d8; letter-spacing: 0.06em; }}
         .kpi-val {{ font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 4px; }}
         .kpi-sub {{ font-size: 0.82rem; color: #ffd700; font-weight: 600; margin-top: 2px; }}
+
+        /* Pastikan seluruh teks & kontrol widget tetap terang di mode Light / Dark / System */
+        label, label *,
+        .stMarkdown, .stMarkdown *,
+        [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+        [data-testid="stTickBarMin"], [data-testid="stTickBarMax"],
+        [data-testid="stThumbValue"] {{
+            color: #eaf4ff !important;
+        }}
+        .stTabs [data-baseweb="tab"], .stTabs [data-baseweb="tab"] * {{
+            color: #dbeafe !important;
+            font-weight: 700 !important;
+        }}
+        .stTabs [aria-selected="true"], .stTabs [aria-selected="true"] * {{
+            color: #ffd700 !important;
+        }}
+        .stTabs [data-baseweb="tab-highlight"] {{
+            background-color: #ffd700 !important;
+        }}
+        [data-baseweb="select"] > div {{
+            background-color: #07142b !important;
+            border-color: rgba(56, 189, 248, 0.45) !important;
+            color: #eaf4ff !important;
+        }}
+        [data-baseweb="select"] span, [data-baseweb="select"] svg {{
+            color: #eaf4ff !important;
+            fill: #eaf4ff !important;
+        }}
+        [data-testid="stExpander"] {{
+            background-color: rgba(7, 20, 43, 0.82) !important;
+            border: 1px solid rgba(56, 189, 248, 0.35) !important;
+            border-radius: 12px !important;
+        }}
+        [data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{
+            color: #ffd700 !important;
+        }}
+        [data-testid="stFileUploaderDropzone"] {{
+            background-color: rgba(7, 20, 43, 0.85) !important;
+            border-color: rgba(255, 215, 0, 0.45) !important;
+            color: #eaf4ff !important;
+        }}
+        [data-testid="stFileUploaderDropzone"] *, [data-testid="stFileUploaderFile"] * {{
+            color: #eaf4ff !important;
+        }}
         </style>
         """,
         unsafe_allow_html=True,

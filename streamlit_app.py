@@ -163,36 +163,37 @@ def inject_futuristic_theme() -> None:
         .kpi-val {{ font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 4px; }}
         .kpi-sub {{ font-size: 0.82rem; color: #ffd700; font-weight: 600; margin-top: 2px; }}
 
-        /* Pastikan seluruh teks & kontrol widget tetap terang di mode Light / Dark / System */
+        /* Pastikan seluruh teks & kontrol widget berwarna Gold terang di mode Light / Dark / System */
         label, label *,
         .stMarkdown, .stMarkdown *,
         [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
         [data-testid="stTickBarMin"], [data-testid="stTickBarMax"],
         [data-testid="stThumbValue"] {{
-            color: #eaf4ff !important;
+            color: #ffd700 !important;
         }}
         .stTabs [data-baseweb="tab"], .stTabs [data-baseweb="tab"] * {{
-            color: #dbeafe !important;
+            color: #fde047 !important;
             font-weight: 700 !important;
         }}
         .stTabs [aria-selected="true"], .stTabs [aria-selected="true"] * {{
             color: #ffd700 !important;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.55);
         }}
         .stTabs [data-baseweb="tab-highlight"] {{
             background-color: #ffd700 !important;
         }}
         [data-baseweb="select"] > div {{
             background-color: #07142b !important;
-            border-color: rgba(56, 189, 248, 0.45) !important;
-            color: #eaf4ff !important;
+            border-color: rgba(255, 215, 0, 0.55) !important;
+            color: #ffd700 !important;
         }}
         [data-baseweb="select"] span, [data-baseweb="select"] svg {{
-            color: #eaf4ff !important;
-            fill: #eaf4ff !important;
+            color: #ffd700 !important;
+            fill: #ffd700 !important;
         }}
         [data-testid="stExpander"] {{
             background-color: rgba(7, 20, 43, 0.82) !important;
-            border: 1px solid rgba(56, 189, 248, 0.35) !important;
+            border: 1px solid rgba(255, 215, 0, 0.45) !important;
             border-radius: 12px !important;
         }}
         [data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{
@@ -200,11 +201,17 @@ def inject_futuristic_theme() -> None:
         }}
         [data-testid="stFileUploaderDropzone"] {{
             background-color: rgba(7, 20, 43, 0.85) !important;
-            border-color: rgba(255, 215, 0, 0.45) !important;
-            color: #eaf4ff !important;
+            border-color: rgba(255, 215, 0, 0.55) !important;
+            color: #ffd700 !important;
         }}
         [data-testid="stFileUploaderDropzone"] *, [data-testid="stFileUploaderFile"] * {{
-            color: #eaf4ff !important;
+            color: #ffd700 !important;
+        }}
+        .stDownloadButton button, .stButton button {{
+            background: linear-gradient(135deg, #07142b, #102a58) !important;
+            color: #ffd700 !important;
+            border: 1px solid rgba(255, 215, 0, 0.65) !important;
+            font-weight: 700 !important;
         }}
         </style>
         """,
@@ -242,13 +249,28 @@ def load_models_from_disk():
 
 def plotly_layout(fig: go.Figure, title: str = "", y_title: str = "") -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(color="#eaf4ff", size=15), y=0.96, yanchor="top"),
-        paper_bgcolor="rgba(7, 20, 46, 0.72)",
-        plot_bgcolor="rgba(3, 9, 22, 0.60)",
-        font=dict(color="#93b4d8", family="Rajdhani, sans-serif"),
-        yaxis=dict(title=y_title, gridcolor="rgba(56,189,248,0.14)"),
-        xaxis=dict(gridcolor="rgba(56,189,248,0.10)"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0),
+        title=dict(text=title, font=dict(color="#ffd700", size=15), y=0.96, yanchor="top"),
+        paper_bgcolor="rgba(7, 20, 46, 0.78)",
+        plot_bgcolor="rgba(3, 9, 22, 0.68)",
+        font=dict(color="#fde047", family="Rajdhani, sans-serif"),
+        yaxis=dict(
+            title=y_title,
+            title_font=dict(color="#ffd700"),
+            tickfont=dict(color="#fde047"),
+            gridcolor="rgba(255,215,0,0.14)",
+        ),
+        xaxis=dict(
+            tickfont=dict(color="#fde047"),
+            gridcolor="rgba(56,189,248,0.12)",
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.04,
+            xanchor="left",
+            x=0,
+            font=dict(color="#ffd700"),
+        ),
         margin=dict(l=48, r=20, t=82, b=40),
         height=395,
     )

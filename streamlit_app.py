@@ -42,53 +42,27 @@ def _load_bg_base64() -> str:
 
 def inject_futuristic_theme() -> None:
     bg_b64 = _load_bg_base64()
-    bg_html = (
-        f'<div class="toba-bg-layer"><img src="data:image/jpeg;base64,{bg_b64}" alt="" /><div class="toba-bg-scrim"></div></div>'
+    bg_layer = (
+        f"url('data:image/jpeg;base64,{bg_b64}') center center / cover fixed no-repeat,"
         if bg_b64
         else ""
     )
     st.markdown(
         f"""
-        {bg_html}
         <style>
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
 
-        .toba-bg-layer {{
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }}
-        .toba-bg-layer img {{
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: saturate(1.15) contrast(1.05);
-        }}
-        .toba-bg-scrim {{
-            position: absolute;
-            inset: 0;
+        .stApp {{
             background:
-                linear-gradient(180deg, rgba(3, 10, 24, 0.50) 0%, rgba(5, 16, 38, 0.60) 55%, rgba(3, 9, 22, 0.76) 100%),
-                radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.14), transparent 40%),
-                radial-gradient(circle at 82% 16%, rgba(255, 215, 0, 0.11), transparent 36%);
-        }}
-        html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], section.main {{
-            background: transparent !important;
+                linear-gradient(180deg, rgba(3, 10, 24, 0.62) 0%, rgba(5, 16, 38, 0.72) 55%, rgba(3, 9, 22, 0.84) 100%),
+                {bg_layer}
+                #030916;
             color: #eaf4ff;
             font-family: 'Rajdhani', 'Segoe UI', sans-serif;
         }}
-        header[data-testid="stHeader"] {{
-            background: rgba(3, 9, 22, 0.35) !important;
-            backdrop-filter: blur(6px);
-        }}
         .block-container {{
-            position: relative;
-            z-index: 1;
             max-width: 1380px;
-            padding-top: 3.6rem !important;
+            padding-top: 1.2rem;
             padding-bottom: 2.5rem;
         }}
         @keyframes pulseBeacon {{
@@ -98,18 +72,6 @@ def inject_futuristic_theme() -> None:
         @keyframes tickerScroll {{
             0% {{ transform: translateX(0); }}
             100% {{ transform: translateX(-50%); }}
-        }}
-        @keyframes holoSweep {{
-            0% {{ transform: translateX(-120%) skewX(-18deg); }}
-            100% {{ transform: translateX(240%) skewX(-18deg); }}
-        }}
-        @keyframes cardReveal {{
-            from {{ opacity: 0; transform: translateY(10px); }}
-            to {{ opacity: 1; transform: translateY(0); }}
-        }}
-        @keyframes neonBorderPulse {{
-            0%, 100% {{ box-shadow: 0 0 14px rgba(0, 229, 255, 0.14), inset 0 1px 0 rgba(255, 215, 0, 0.22); }}
-            50% {{ box-shadow: 0 0 22px rgba(255, 215, 0, 0.24), inset 0 1px 0 rgba(0, 229, 255, 0.32); }}
         }}
         .cyber-ticker {{
             display: flex; align-items: center; gap: 12px; padding: 8px 14px;
@@ -136,18 +98,11 @@ def inject_futuristic_theme() -> None:
         .cyber-ticker:hover .ticker-track {{ animation-play-state: paused; }}
 
         .hud-header {{
-            position: relative; overflow: hidden;
             padding: 18px 22px; border-radius: 14px;
-            background: linear-gradient(145deg, rgba(12, 34, 74, 0.78), rgba(5, 14, 34, 0.84));
+            background: linear-gradient(145deg, rgba(12, 34, 74, 0.80), rgba(5, 14, 34, 0.86));
             border: 1px solid rgba(56, 189, 248, 0.3); border-top: 2px solid #ffd700;
             backdrop-filter: blur(10px); margin-bottom: 12px;
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-            animation: cardReveal 0.45s ease both;
-        }}
-        .hud-header::before {{
-            content: ""; position: absolute; top: 0; left: 0; width: 35%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.09), rgba(0, 229, 255, 0.11), transparent);
-            animation: holoSweep 6.5s ease-in-out infinite; pointer-events: none;
         }}
         .hud-title {{
             font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800;
@@ -163,53 +118,17 @@ def inject_futuristic_theme() -> None:
             border: 1px solid rgba(34,197,94,0.48);
         }}
         .acad-banner {{
-            position: relative; overflow: hidden;
             padding: 14px 20px; border-radius: 14px;
-            background: linear-gradient(125deg, rgba(10, 28, 66, 0.80), rgba(16, 40, 84, 0.76));
+            background: linear-gradient(125deg, rgba(10, 28, 66, 0.86), rgba(16, 40, 84, 0.82));
             border: 1px solid rgba(255, 215, 0, 0.38); border-left: 4px solid #ffd700;
             backdrop-filter: blur(10px); margin-bottom: 14px;
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-            animation: cardReveal 0.55s ease both, neonBorderPulse 4s ease-in-out infinite;
-            transition: transform 0.22s ease, border-color 0.22s ease;
-        }}
-        .acad-banner::before {{
-            content: ""; position: absolute; top: 0; left: 0; width: 30%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.08), transparent);
-            animation: holoSweep 8s ease-in-out infinite; pointer-events: none;
-        }}
-        .acad-banner:hover {{
-            transform: translateY(-2px);
-            border-color: rgba(255, 215, 0, 0.8);
         }}
         .kpi-card {{
-            position: relative; overflow: hidden;
             padding: 14px 16px; border-radius: 12px;
-            background: linear-gradient(145deg, rgba(12, 34, 74, 0.74), rgba(5, 14, 34, 0.82));
+            background: linear-gradient(145deg, rgba(12, 34, 74, 0.80), rgba(5, 14, 34, 0.86));
             border: 1px solid rgba(56, 189, 248, 0.28); border-top: 3px solid #ffd700;
             backdrop-filter: blur(10px);
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-            animation: cardReveal 0.65s ease both, neonBorderPulse 5s ease-in-out infinite;
-        }}
-        .kpi-card::before {{
-            content: ""; position: absolute; top: 0; left: 0; width: 40%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.08), rgba(255, 215, 0, 0.08), transparent);
-            animation: holoSweep 7.5s ease-in-out infinite; pointer-events: none;
-        }}
-        .kpi-card:hover {{
-            transform: translateY(-4px);
-            border-color: rgba(255, 215, 0, 0.75);
-            box-shadow: 0 0 22px rgba(255, 215, 0, 0.28), 0 0 14px rgba(0, 229, 255, 0.18);
-        }}
-        [data-testid="stExpander"], [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {{
-            background: rgba(7, 20, 46, 0.65) !important;
-            border: 1px solid rgba(56, 189, 248, 0.28) !important;
-            border-radius: 12px !important;
-            backdrop-filter: blur(8px);
-            animation: cardReveal 0.7s ease both, neonBorderPulse 6s ease-in-out infinite;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }}
-        [data-testid="stExpander"]:hover, [data-testid="stPlotlyChart"]:hover {{
-            border-color: rgba(255, 215, 0, 0.65) !important;
         }}
         .kpi-lbl {{ font-family: 'Orbitron', sans-serif; font-size: 0.66rem; color: #93b4d8; letter-spacing: 0.06em; }}
         .kpi-val {{ font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 4px; }}

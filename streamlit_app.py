@@ -162,20 +162,6 @@ def inject_futuristic_theme() -> None:
         .kpi-lbl {{ font-family: 'Orbitron', sans-serif; font-size: 0.66rem; color: #93b4d8; letter-spacing: 0.06em; }}
         .kpi-val {{ font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 4px; }}
         .kpi-sub {{ font-size: 0.82rem; color: #ffd700; font-weight: 600; margin-top: 2px; }}
-
-        /* Pastikan teks widget tetap terang di mode Light / Dark / System */
-        .stMarkdown, .stMarkdown p, [data-testid="stWidgetLabel"] p,
-        [data-testid="stExpander"] summary, [data-testid="stExpander"] summary p,
-        .stSelectbox label, .stSlider label, .stFileUploader label {{
-            color: #eaf4ff !important;
-        }}
-        .stTabs [data-baseweb="tab"] {{
-            color: #93b4d8 !important;
-            font-weight: 700 !important;
-        }}
-        .stTabs [aria-selected="true"] {{
-            color: #ffd700 !important;
-        }}
         </style>
         """,
         unsafe_allow_html=True,
